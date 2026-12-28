@@ -367,7 +367,7 @@ export function App() {
         onToggleMobile={setMobileMenuOpen}
       />
 
-      <main className="flex-1 min-w-0">
+      <main className="flex-1 min-w-0 pb-16 lg:pb-0">
         {activePage === 'dashboard' && (
           <DashboardView
             conversations={conversations}
@@ -433,7 +433,7 @@ export function App() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 right-4 z-50 rounded-lg bg-[#0F172A] text-white px-4 py-3 text-xs sm:text-sm font-medium shadow-lg border border-[#334155]"
+          className="fixed bottom-20 lg:bottom-4 right-4 left-4 sm:left-auto z-50 rounded-lg bg-[#0F172A] text-white px-4 py-3 text-xs sm:text-sm font-medium shadow-lg border border-[#334155]"
         >
           {toastMessage}
         </div>

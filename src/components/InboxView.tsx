@@ -136,7 +136,7 @@ export function InboxView({
   };
 
   return (
-    <div className="h-[calc(100vh-65px)] lg:h-screen flex flex-col bg-[#F8FAFC]">
+    <div className="h-[calc(100dvh-121px)] lg:h-screen flex flex-col bg-[#F8FAFC]">
       {/* Top Bar */}
       <div className="bg-white border-b border-[#E2E8F0] px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -506,9 +506,9 @@ export function InboxView({
               {/* Quick Demo Scenarios + Composer */}
               <div className="bg-white border-t border-[#E2E8F0] p-3.5 sm:p-4 space-y-3">
                 {/* Quick test scenarios for lecturer demo */}
-                <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-semibold text-[#475569] mr-1">
-                    Thử nhanh (khách nhắn):
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+                  <span className="text-[11px] font-semibold text-[#475569] mr-1 shrink-0">
+                    Thử nhanh:
                   </span>
                   {QUICK_SCENARIOS.map((sc) => (
                     <button
@@ -516,7 +516,7 @@ export function InboxView({
                       type="button"
                       disabled={isAiThinking}
                       onClick={() => handleQuickScenario(sc.text)}
-                      className="min-h-[30px] rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#334155] hover:bg-[#E0F2FE] hover:border-[#BAE6FD] hover:text-[#0369A1] transition-colors disabled:opacity-50"
+                      className="min-h-[32px] shrink-0 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs font-medium text-[#334155] hover:bg-[#E0F2FE] hover:border-[#BAE6FD] hover:text-[#0369A1] transition-colors disabled:opacity-50"
                     >
                       {sc.label}
                     </button>

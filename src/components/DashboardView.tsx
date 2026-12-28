@@ -117,7 +117,7 @@ export function DashboardView({
 
       {/* 5 Key Metrics */}
       <section aria-label="Thống kê tin nhắn trong ngày">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
           <div className="bg-white rounded-xl border border-[#E2E8F0] p-4">
             <div className="flex items-center justify-between text-xs font-medium text-[#475569]">
               <span>Tổng tin nhắn hôm nay</span>
@@ -170,7 +170,7 @@ export function DashboardView({
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E2E8F0] p-4">
+          <div className="col-span-2 lg:col-span-1 bg-white rounded-xl border border-[#E2E8F0] p-4">
             <div className="flex items-center justify-between text-xs font-medium text-[#475569]">
               <span>Phản hồi trung bình</span>
               <Timer className="w-4 h-4 text-[#0284C7]" aria-hidden="true" />
