@@ -200,12 +200,9 @@ export function Sidebar({
         </div>
 
         {/* Footer Info & Reset */}
-        <div className="p-4 border-t border-[#E2E8F0] space-y-3">
-          <div className="rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] p-3 text-xs text-[#0C4A6E]">
-            <p className="font-semibold mb-1">Chế độ trình diễn (DEMO)</p>
-            <p className="leading-relaxed text-[#0369A1]">
-              Facebook, Instagram, TikTok đang chạy dữ liệu mô phỏng và lưu trực tiếp vào LocalStorage trình duyệt.
-            </p>
+        <div className="p-4 border-t border-[#E2E8F0] space-y-2.5">
+          <div className="rounded-lg bg-[#F0F9FF] border border-[#BAE6FD] px-3 py-2 text-xs font-medium text-[#0369A1] text-center">
+            Chế độ DEMO · Lưu LocalStorage
           </div>
           <button
             type="button"

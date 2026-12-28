@@ -123,10 +123,10 @@ export function ProductsView({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
-            Cơ sở dữ liệu sản phẩm & Chính sách
+            Sản phẩm & Chính sách
           </h2>
-          <p className="text-sm text-[#475569] mt-1">
-            OmniChat AI chỉ tra cứu và trả lời dựa trên dữ liệu tại đây, không tự ý tạo giá bán hoặc chính sách ngoài danh mục.
+          <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
+            Cơ sở dữ liệu để AI tra cứu và trả lời khách hàng.
           </p>
         </div>
         <button
@@ -180,27 +180,13 @@ export function ProductsView({
                     )}
                   </div>
 
-                  <p className="text-xs text-[#475569] leading-relaxed">
+                  <p className="text-xs text-[#475569] leading-relaxed line-clamp-2">
                     {prod.description}
                   </p>
 
-                  <div className="space-y-1.5 text-xs">
-                    <div>
-                      <span className="font-semibold text-[#0F172A]">Màu sắc: </span>
-                      <span className="text-[#475569]">{prod.colors.join(', ')}</span>
-                    </div>
-                    <div>
-                      <span className="font-semibold text-[#0F172A]">Giao hàng: </span>
-                      <span className="text-[#475569]">{prod.shippingPolicy}</span>
-                    </div>
-                    <div>
-                      <span className="font-semibold text-[#0F172A]">FAQ riêng: </span>
-                      <span className="text-[#475569]">
-                        {prod.faq.length > 0
-                          ? `${prod.faq.length} câu hỏi`
-                          : 'Chưa có'}
-                      </span>
-                    </div>
+                  <div className="text-xs text-[#475569]">
+                    <span className="font-semibold text-[#0F172A]">Màu: </span>
+                    {prod.colors.join(', ')}
                   </div>
                 </div>
 

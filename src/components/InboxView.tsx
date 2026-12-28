@@ -79,7 +79,12 @@ export function InboxView({
   const [draftText, setDraftText] = useState('');
   const [isAiThinking, setIsAiThinking] = useState(false);
   const [mobileShowChat, setMobileShowChat] = useState(false);
+  const [expandedMetaIds, setExpandedMetaIds] = useState<Record<string, boolean>>({});
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const toggleMeta = (msgId: string) => {
+    setExpandedMetaIds((prev) => ({ ...prev, [msgId]: !prev[msgId] }));
+  };
 
   const filteredConversations = conversations.filter((conv) => {
     const matchesPlatform =
@@ -138,22 +143,17 @@ export function InboxView({
   return (
     <div className="h-[calc(100dvh-121px)] lg:h-screen flex flex-col bg-[#F8FAFC]">
       {/* Top Bar */}
-      <div className="bg-white border-b border-[#E2E8F0] px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-lg font-bold text-[#0F172A]">
-            Hộp thư chung đa nền tảng
-          </h2>
-          <p className="text-xs text-[#475569]">
-            Quản lý tập trung tin nhắn Facebook, Instagram, TikTok (Chế độ DEMO)
-          </p>
-        </div>
+      <div className="bg-white border-b border-[#E2E8F0] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+        <h2 className="text-base sm:text-lg font-bold text-[#0F172A]">
+          Hộp thư chung
+        </h2>
         <button
           type="button"
           onClick={onOpenSimulateModal}
-          className="min-h-[40px] inline-flex items-center gap-1.5 rounded-lg bg-[#6D28D9] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#5B21B6] transition-colors"
+          className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg bg-[#6D28D9] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#5B21B6] transition-colors"
         >
           <Plus className="w-4 h-4" />
-          <span>Tạo tin nhắn khách mới</span>
+          <span>Tin nhắn mới</span>
         </button>
       </div>
 
@@ -409,26 +409,20 @@ export function InboxView({
 
               {/* Escalation Alert Banner */}
               {activeConv.status === 'waiting_staff' && (
-                <div className="bg-[#F5F3FF] border-b border-[#DDD6FE] px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-start gap-2.5">
-                    <AlertCircle className="w-5 h-5 text-[#6D28D9] shrink-0 mt-0.5" />
-                    <div>
-                      <p className="text-sm font-semibold text-[#4C1D95]">
-                        Cần nhân viên hỗ trợ
-                      </p>
-                      <p className="text-xs text-[#5B21B6]">
-                        {activeConv.escalateReason ||
-                          'Hội thoại được chuyển tiếp để nhân viên kiểm tra và phản hồi trực tiếp.'}
-                      </p>
-                    </div>
+                <div className="bg-[#F5F3FF] border-b border-[#DDD6FE] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <AlertCircle className="w-4 h-4 text-[#6D28D9] shrink-0" />
+                    <span className="text-xs sm:text-sm font-semibold text-[#4C1D95] truncate">
+                      Cần nhân viên hỗ trợ
+                    </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => onTakeOverConversation(activeConv.id)}
-                    className="min-h-[38px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#6D28D9] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#5B21B6] transition-colors shrink-0"
+                    className="min-h-[36px] inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#6D28D9] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#5B21B6] transition-colors shrink-0"
                   >
-                    <UserCheck className="w-4 h-4" />
-                    <span>Tiếp nhận hội thoại</span>
+                    <UserCheck className="w-3.5 h-3.5" />
+                    <span>Tiếp nhận</span>
                   </button>
                 </div>
               )}
@@ -482,18 +476,26 @@ export function InboxView({
                       >
                         <p className="whitespace-pre-wrap">{msg.text}</p>
 
-                        {/* AI Reasoning Box for Demo Presentation */}
+                        {/* Compact AI Reasoning Toggle */}
                         {isAI && msg.aiMeta && (
-                          <div className="mt-2.5 pt-2.5 border-t border-[#BAE6FD] text-xs space-y-1 text-[#0C4A6E]">
-                            <div className="flex items-center gap-1.5 font-semibold">
-                              <Info className="w-3.5 h-3.5 shrink-0" />
-                              <span>Phân tích AI: {msg.aiMeta.intent}</span>
-                            </div>
-                            <p>
-                              <span className="font-medium">Nguồn tra cứu:</span>{' '}
-                              {msg.aiMeta.source}
-                            </p>
-                            <p className="text-[#0369A1]">{msg.aiMeta.reasoning}</p>
+                          <div className="mt-2 pt-2 border-t border-[#BAE6FD]/80 text-[11px] text-[#0369A1]">
+                            <button
+                              type="button"
+                              onClick={() => toggleMeta(msg.id)}
+                              className="inline-flex items-center gap-1 font-medium hover:underline"
+                            >
+                              <Info className="w-3 h-3 shrink-0" />
+                              <span>
+                                {msg.aiMeta.intent} ·{' '}
+                                {expandedMetaIds[msg.id] ? 'Ẩn chi tiết' : 'Xem nguồn'}
+                              </span>
+                            </button>
+                            {expandedMetaIds[msg.id] && (
+                              <div className="mt-1.5 space-y-0.5 text-[#0C4A6E]">
+                                <p>Nguồn: {msg.aiMeta.source}</p>
+                                <p>{msg.aiMeta.reasoning}</p>
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>

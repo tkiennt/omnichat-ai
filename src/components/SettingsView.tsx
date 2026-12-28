@@ -62,11 +62,8 @@ export function SettingsView({ settings, onUpdateSettings }: SettingsViewProps) 
     <div className="p-4 sm:p-6 lg:p-8 max-w-5xl mx-auto space-y-6">
       <div>
         <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
-          Cài đặt AI & Kết nối nền tảng
+          Cài đặt AI & Nền tảng
         </h2>
-        <p className="text-sm text-[#475569] mt-1">
-          Điều chỉnh cơ chế trả lời tự động, quy tắc chuyển tiếp nhân viên và trạng thái kênh DEMO.
-        </p>
       </div>
 
       {/* 1. Automation & Default Handler */}
